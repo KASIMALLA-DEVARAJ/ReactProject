@@ -1,0 +1,31 @@
+.container{
+    margin-top: 20px;
+    margin-left: 10%;
+    margin-right: 10%;
+    width: 80%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:flex-start;
+    
+
+}
+.form{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+    height:30px;
+    width:100%;
+    background-color: aqua;
+}
+.div{
+    
+    margin-top: 10px;
+    margin-left: 10px;
+    padding: 10px;
+    height:110px;
+    width: 150px;
+    border-radius:30px;
+    background-color: aqua;
+}
