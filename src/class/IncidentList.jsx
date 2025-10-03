@@ -4,6 +4,7 @@ import styles from './Incident.module.css'
 import { useState, useContext } from 'react';
 import { ThemeContext } from './ThemeContext.js';
 
+
 function IncidentList ({incidents, handleDelete, onAdd})  {
 
     const theme = useContext(ThemeContext);
@@ -68,6 +69,7 @@ function IncidentList ({incidents, handleDelete, onAdd})  {
                 <option value="completed">Completed</option>
             </select>
 
+            
             <button type="submit">Add</button>
 
         </form>

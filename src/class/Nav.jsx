@@ -4,7 +4,7 @@ import Welcome from '../class/Welcome.jsx';
 import data from '../assets/incidents.json'
 import IncidentList from './IncidentList.jsx'
 import { useReducer,useState } from 'react';
-
+import {Routes, Route, Link} from 'react-router-dom';
 
 
 function incidentReducer(state, action) {
@@ -20,10 +20,10 @@ function incidentReducer(state, action) {
 
 const Nav = ({toggleDarkmode})=>{
 
-  function handleClick(e){
-      setPage(e.target.innerText);
-  }
-  const [page,setPage] = useState('Home');
+  // function handleClick(e){
+  //     setPage(e.target.innerText);
+  // }
+  // const [page,setPage] = useState('Home');
 
   //    const [incidents, setIncidents] = useState(data);
 
@@ -46,30 +46,42 @@ const Nav = ({toggleDarkmode})=>{
   function onAdd(newIncident) {
     dispatch({ type: 'ADD', payload: newIncident });
   }
+
+
+  
     
-  let content;
-  if (page === 'Home') {
-    content = <Welcome />;
-  } else {
-    content = (
-      <IncidentList
-        incidents={incidents}
-        handleDelete={handleDelete}
-        onAdd={onAdd}
-      />
-    );
-  } 
+  // let content;
+  // if (page === 'Home') {
+  //   content = <Welcome />;
+  // } else {
+  //   content = (
+  //     <IncidentList
+  //       incidents={incidents}
+  //       handleDelete={handleDelete}
+  //       onAdd={onAdd}
+  //     />
+  //   );
+  // } 
 
     return(
         <>
         <nav className={styles.nav}>
             <ul className={styles.ul}>
-                <li className={styles.li}><a href="#" onClick={handleClick}>Home</a></li>
-                <li className={styles.li}><a href="#" onClick={handleClick}>Incidents</a></li>
+                {/* <li className={styles.li}><a href="#" onClick={handleClick}>Home</a></li>
+                <li className={styles.li}><a href="#" onClick={handleClick}>Incidents</a></li> */}
+
+                <li><Link to='/' className={styles.li}>Home</Link></li>
+                <li><Link to='/incidents' className={styles.li}>Incidents</Link></li>
                 <li className={styles.li}><button onClick={toggleDarkmode}>Toggle Darkmode</button></li>
             </ul>
+
+
+            <Routes>
+              <Route path='/' element={<Welcome/>}/>
+              <Route path='/incidents' element= {<IncidentList incidents={incidents}handleDelete={handleDelete} onAdd={onAdd}/>}/>
+            </Routes>
             
-            {content}
+            
         </nav>
         </>
     )

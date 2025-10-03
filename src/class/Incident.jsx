@@ -1,6 +1,8 @@
 import styles from './Incident.module.css'
 import IncidentList from './IncidentList';
 import data from '../assets/incidents.json'
+import {Button} from '@mui/material';
+
 const Incident = ({incident,handleDelete}) =>{
 
     const {incident_id,title,status,priority}=incident;
@@ -15,8 +17,10 @@ const Incident = ({incident,handleDelete}) =>{
                 Title:{title} <br/>
                 Status:{status} <br/>
                 Property:{priority} <br/>
-                <button type='button' onClick={()=>handleDelete(incident_id)}>Delete</button>
-
+                {/* <button type='button' onClick={()=>handleDelete(incident_id)}>Delete</button> */}
+                <div className={styles.btn}>
+                <Button variant='contained' color='error' type='button' onClick={()=>handleDelete(incident_id)}>Delete</Button>
+                </div>
             </div>
         
         </>

@@ -1,24 +1,22 @@
-
 import Nav from './class/Nav.jsx';
 import { ThemeContext } from './class/ThemeContext.js';
 import { useState } from 'react';
-function App(){
+import { BrowserRouter } from 'react-router-dom';
 
-  let [darkmode, setDarkmode] = useState('light');
+function App() {
+  const [darkmode, setDarkmode] = useState('light');
 
-
-  function handleToggleDarkMode(){
-   setDarkmode(prev => (prev === 'light' ? 'dark' : 'light'));
+  function handleToggleDarkMode() {
+    setDarkmode(prev => (prev === 'light' ? 'dark' : 'light'));
   }
 
-  return(
-    <>
-      <ThemeContext.Provider value={darkmode}>
-        <Nav toggleDarkmode={handleToggleDarkMode}/>
-      </ThemeContext.Provider>
-    
-    </>
-  )
+  return (
+    <ThemeContext.Provider value={darkmode}>
+      <BrowserRouter>
+        <Nav toggleDarkmode={handleToggleDarkMode} />
+      </BrowserRouter>
+    </ThemeContext.Provider>
+  );
 }
 
-export default App
+export default App;

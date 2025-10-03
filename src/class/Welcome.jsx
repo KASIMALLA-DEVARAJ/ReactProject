@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-
+import axios from 'axios';
 
 // function Welcome (){
 
@@ -43,20 +43,13 @@ function Welcome() {
   useEffect(() => {
     // Create an abort controller to clean up fetch if needed
     const controller = new AbortController();
-
+    const signal= controller.signal;
     async function fetchJoke() {
       try {
-        const res = await fetch('https://official-joke-api.appspot.com/jokes/random', {
-          signal: controller.signal,
-        });
+        const res = await axios.get('https://official-joke-api.appspot.com/jokes/random', {signal});
+        // const data = await res.json();
 
-        if (!res.ok) {
-          throw new Error('Failed to fetch joke');
-        }
-
-        const data = await res.json();
-
-        setJoke(`${data.setup} ${data.punchline}`);
+        setJoke(`${res.data.setup} ${res.data.punchline}`);
 
       } catch (error) {
         if (error.name !== 'AbortError') {
